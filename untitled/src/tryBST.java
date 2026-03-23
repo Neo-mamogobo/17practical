@@ -130,7 +130,7 @@ public class tryBST {
             BST tree =  new BST();
 
             long start = System.currentTimeMillis();
-            for(int j = 0; j < 3; j++){
+            for(int j = 0; j < 16; j++){
                 tree.isBalance(1, maxValue);
             }
             long end = System.currentTimeMillis();
@@ -141,7 +141,7 @@ public class tryBST {
                 return;
             }
             start = System.currentTimeMillis();
-            for(int j = 0; j < 3; j++){
+            for(int j = 0; j < 55; j++){
                 tree.removeEven();
             }
             end = System.currentTimeMillis();
@@ -154,8 +154,9 @@ public class tryBST {
         double stdDel = stdDev(delete, avgDel);
 
         System.out.println("-------------------------------------------------------------");
-        System.out.println(maxValue + " " + avgPop + " " +  stdPop);
-        System.out.println(maxValue + " " + avgDel + " " +  stdDel);
+        System.out.println("Method " + "number of keys " + "average(ms) " + "std ");
+        System.out.println("population " + maxValue + " " + avgPop + " " +  stdPop);
+        System.out.println("delete evens " + maxValue + " " + avgDel + " " +  stdDel);
     }
 
 }
