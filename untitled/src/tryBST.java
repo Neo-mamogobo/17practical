@@ -77,6 +77,48 @@ class BST{
         root = removeEvenRec(root);
     }
     tNode removeEvenRec(tNode node){
-        
+        if(node == null) return null;
+
+        node.left = removeEvenRec(node.left);
+        node.right = removeEvenRec(node.right);
+
+        if(node.key % 2 == 0){
+            return deleteRec(node, node.key);
+        }
+        return node;
+    }
+}
+
+public class tryBST {
+    static double average(long[] arr){
+        double sum = 0;
+        for(long X : arr) sum += X;
+        return sum / arr.length;
+    }
+    static double stdDev(long[] arr, double avg){
+        double sum = 0;
+        for(long X : arr){
+            sum += Math.pow(X - avg, 2);
+        }
+        return Math.sqrt(sum/ arr.length);
+    }
+    public static void main(String[] arr){
+        int testn = 7;
+        int testMax = (int)Math.pow(2, testn) - 1;
+        System.out.println("Test phase of n=7");
+        BST testTree = new BST();
+        testTree.isBalance(1, testMax);
+
+        if(testTree.isBST()){
+            System.out.println("BST is built");
+        }else{
+            System.out.println("BST is not built");
+        }
+
+        testTree.removeEven();
+        System.out.println("even numbers removed");
+
+        int n = 20;
+        int maxValue = (int)Math.pow(2, n) - 1;
     }
 }
