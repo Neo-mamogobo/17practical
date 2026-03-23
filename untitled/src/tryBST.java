@@ -39,11 +39,11 @@ class BST{
     }
 
     boolean isBST(){
-        return isBSTUtil(root, Integer.MAX_VALUE, Integer.MAX_VALUE);
+        return isBSTUtil(root, Integer.MIN_VALUE, Integer.MAX_VALUE);
     }
     boolean isBSTUtil(tNode node, int min, int max){
         if(node == null) return true;
-        if(node.key <= min || node.key >= max) return true;
+        if(node.key <= min || node.key >= max) return false;
 
         return isBSTUtil(node.left, min, node.key) && isBSTUtil(node.right, node.key, max);
     }
@@ -120,5 +120,42 @@ public class tryBST {
 
         int n = 20;
         int maxValue = (int)Math.pow(2, n) - 1;
+        int runs = 30;
+        long[] populate = new long[30];
+        long[] delete = new long[30];
+
+        System.out.println("\nfinal phase");
+
+        for(int i = 0; i < runs; i++){
+            BST tree =  new BST();
+
+            long start = System.currentTimeMillis();
+            for(int j = 0; j < 3; j++){
+                tree.isBalance(1, maxValue);
+            }
+            long end = System.currentTimeMillis();
+            populate[i] = end - start;
+
+            if(!tree.isBST()){
+                System.out.println("not BST");
+                return;
+            }
+            start = System.currentTimeMillis();
+            for(int j = 0; j < 3; j++){
+                tree.removeEven();
+            }
+            end = System.currentTimeMillis();
+            delete[i] = end - start;
+        }
+        double avgPop = average(populate);
+        double stdPop = stdDev(populate, avgPop);
+
+        double avgDel = average(delete);
+        double stdDel = stdDev(delete, avgDel);
+
+        System.out.println("-------------------------------------------------------------");
+        System.out.println(maxValue + " " + avgPop + " " +  stdPop);
+        System.out.println(maxValue + " " + avgDel + " " +  stdDel);
     }
+
 }
