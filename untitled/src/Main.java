@@ -47,5 +47,36 @@ class BST{
 
         return isBSTUtil(node.left, min, node.key) && isBSTUtil(node.right, node.key, max);
     }
-    
+    tNode deleteRec(tNode root, int key){
+        if(root == null) return root;
+        if(key < root.key)
+            root.left = deleteRec(root.left, key);
+        else if(key > root.key)
+            root.right = deleteRec(root.right, key);
+        else{
+            if(root.left == null)
+                return root.right;
+            else if(root.right == null)
+                return root.left;
+
+            root.key = minValue(root.right);
+            root.right = deleteRec(root.right, root.key);
+        }
+        return  root;
+    }
+    int minValue(tNode root){
+        while (root.left != null) {
+            root = root.left;
+        }
+        return root.key;
+    }
+    void delete(int key){
+        root = deleteRec(root, key);
+    }
+    void removeEven(){
+        root = removeEvenRec(root);
+    }
+    tNode removeEvenRec(tNode node){
+        
+    }
 }
